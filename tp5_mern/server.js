@@ -13,6 +13,10 @@ app.use(cors({
 }));
 app.use(express.json());   // lit le corps JSON des requêtes (req.body)
 
+app.get("/", (req, res) => {
+    res.status(200).json({ success: true, message: "TicketFlow API is running" });
+});
+
 app.use("/api", authRoutes);
 
 app.use("/api/tickets", auth, ticketRoutes);
