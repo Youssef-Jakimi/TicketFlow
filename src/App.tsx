@@ -1,6 +1,6 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import "./index.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Header from "./components/layout/Header/Header";
 import Footer from "./components/layout/Footer/Footer";
 import BackToTopBtn from "./components/layout/BackToTopBtn/BackToTopBtn";
@@ -8,41 +8,62 @@ import Sidebar from "./components/layout/Sidebar/Sidebar";
 import HomePage from "./components/pages/HomePage";
 import TicketsPage from "./components/pages/TicketsPage";
 import ProfilePage from "./components/pages/ProfilePage";
-import { useState } from "react";
+import LoginPage from "./components/pages/LoginPage";
+import RegisterPage from "./components/pages/RegisterPage";
+import ProtectedRoute from "./components/ProtectedRoute";
+import { AuthProvider } from "./context/AuthContext";
+import { ThemeProvider } from "./context/ThemeContext";
+import "./components/pages/Pages.css";
 
 const App: React.FC = () => {
-  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const closeSidebar = (): void => setSidebarOpen(false);
 
   useEffect(() => {
-    const isDark = localStorage.getItem("theme");
-    isDark === "dark" ? setTheme("dark") : setTheme("light");
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === "Escape") setSidebarOpen(false);
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  useEffect(() => {
-    if (theme === null) return;
-    document.body.classList.toggle("dark-mode", theme === "dark");
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  const toggletheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
-  };
   return (
-    <>
-      <BrowserRouter>
-        <Header/>
-        <Sidebar />
-        <main className="main-content">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/tickets" element={<TicketsPage />} />
-          </Routes>
-        </main>
-        <Footer />
-        <BackToTopBtn />
-      </BrowserRouter>
-    </>
+    <ThemeProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <div className="app-shell">
+            <Header
+              sidebarOpen={sidebarOpen}
+              onToggleSidebar={() => setSidebarOpen((open) => !open)}
+            />
+            <Sidebar open={sidebarOpen} onNavigate={closeSidebar} />
+            {sidebarOpen && (
+              <button
+                type="button"
+                className="sidebar-backdrop"
+                aria-label="Fermer le menu"
+                onClick={closeSidebar}
+              />
+            )}
+            <main className={`app-main${sidebarOpen ? " nav-is-open" : ""}`} onClick={closeSidebar}>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/profile" element={<ProfilePage />} />
+                <Route
+                  path="/tickets"
+                  element={<ProtectedRoute><TicketsPage /></ProtectedRoute>}
+                />
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/register" element={<RegisterPage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </main>
+            <Footer />
+            <BackToTopBtn />
+          </div>
+        </BrowserRouter>
+      </AuthProvider>
+    </ThemeProvider>
   );
 };
 export default App;

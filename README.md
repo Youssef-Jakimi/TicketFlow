@@ -1,46 +1,31 @@
-# Getting Started with Create React App
+# TicketFlow — Frontend React + TypeScript
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Ce frontend Create React App (CRA) en TypeScript conserve le layout, le menu latéral, le thème clair/sombre et le CRUD des tickets. Il communique avec l’API Express/MongoDB du dossier voisin `tp5_mern` et utilise des jetons JWT.
 
-## Available Scripts
+## Prérequis
 
-In the project directory, you can run:
+- Node.js 18 ou plus et npm
+- MongoDB local ou une URI MongoDB Atlas
 
-### `npm start`
+## Configuration et lancement
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+1. Dans `tp5_mern`, copiez `.env.example` vers `.env`, puis renseignez `MONGO_URI` et remplacez `JWT_SECRET` par une valeur aléatoire longue. `PORT` vaut 5000 par défaut et `CLIENT_ORIGIN` vaut `http://localhost:3000`.
+2. Dans un terminal, démarrez l’API :
+   - `cd tp5_mern`
+   - `npm install`
+   - `npm run dev`
+3. Dans un second terminal, démarrez CRA :
+   - `cd tp4_ts_react`
+   - `npm install`
+   - `npm start`
+4. Ouvrez `http://localhost:3000`, créez un compte, puis accédez aux tickets.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+Le frontend utilise `REACT_APP_API_URL` si elle est définie, sinon l’API par défaut est `http://localhost:5000/api`. Vous pouvez copier `.env.example` en `.env` dans ce dossier pour remplacer l’URL. Les variables CRA sont injectées au build; redémarrez le serveur après un changement.
 
-### `npm test`
+## Scripts frontend
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- `npm start` : serveur de développement CRA
+- `npm run build` : build de production
+- `npm test` : tests CRA en mode interactif
 
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+Le backend doit être connecté à MongoDB avant de démarrer ses routes. `npm run dev` démarre avec nodemon; `npm start` démarre le serveur de production. `node seed.js` remplace les tickets de la base par le jeu d’exemples; à utiliser uniquement dans une base de développement.

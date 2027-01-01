@@ -1,43 +1,22 @@
-/* ===== Bouton d'ouverture (placé dans le Header) ===== */
-.sidebar-toggle {
-position: absolute; top: 1rem; left: 1rem;
-width: auto; margin-top: 0; padding: 0.25rem 0.6rem;
-background-color: transparent; color: #fff; border: none;
-font-size: 1.5rem; cursor: pointer;
-}
-.sidebar-toggle:hover { background-color: rgba(255, 255, 255, 0.2); }
-.sidebar-toggle:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
-/* ===== Menu latéral ===== */
-.sidebar {
-position: fixed; top: 0; left: -250px; /* cachée par défaut */
-width: 250px; height: 100vh;
-background-color: var(--primary-color, #2b8aed); color: #fff;
-display: flex; flex-direction: column; padding: 2rem 1rem;
-box-shadow: 2px 0 6px rgba(0, 0, 0, 0.15);
-visibility: hidden; /* inaccessible au clavier quand fermée */
-transition: left 0.3s ease, visibility 0s linear 0.3s;
-z-index: 1000;
-}
-.sidebar.open { left: 0; visibility: visible; transition: left 0.3s ease; }
-.sidebar h2 { font-size: 1.5rem; margin-bottom: 2rem; text-align: center;
-font-weight: bold; color: #fff; }
-.sidebar ul { list-style: none; padding: 0; margin: 0; }
-.sidebar li { margin-bottom: 1rem; }
-.sidebar a {
-display: block; padding: 0.75rem 1rem; border-radius: 8px;
-text-decoration: none; color: #fff; font-weight: 500;
-transition: background-color 0.2s;
-}
-.sidebar a:hover,
-.sidebar a[aria-current="page"] { background-color: rgba(255, 255, 255, 0.2); }
-.sidebar a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-/* La sidebar est un <aside> : on annule l'habillage hérité de aside/section */
-aside.sidebar { border: none; border-radius: 0; gap: 0; }
-body.dark-mode aside.sidebar { background-color: #0d47a1; color: #fff; border: none; }
-/* ===== Contenu principal décalé ===== */
-.main-content { transition: margin-left 0.3s ease; }
-.sidebar.open + .main-content { margin-left: 250px; }
-/* Sur mobile, le menu recouvre le contenu */
-@media (max-width: 768px) {
-.sidebar.open + .main-content { margin-left: 0; }
-}
+.sidebar { position: fixed; top: 58px; bottom: 0; left: 0; z-index: 1200; display: flex; flex-direction: column; width: 240px; padding: 20px 12px 12px; border-right: 1px solid var(--border-color); background: var(--surface-color); visibility: hidden; transform: translateX(-101%); transition: transform 170ms ease, visibility 0s linear 170ms; }
+.sidebar.open { visibility: visible; transform: translateX(0); transition: transform 170ms ease; }
+.sidebar-section-label { padding: 0 10px 10px; color: var(--muted-color); font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.sidebar nav { min-width: 0; }
+.sidebar-nav { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.sidebar-nav a { position: relative; display: flex; align-items: center; gap: 11px; min-height: 36px; padding: 0 10px; border-radius: var(--radius-sm); color: var(--muted-color); font-size: 13px; text-decoration: none; }
+.sidebar-nav a svg { color: currentColor; }
+.sidebar-nav a:hover { background: var(--surface-muted); color: var(--text-color); }
+.sidebar-nav a[aria-current="page"] { background: rgba(43,138,237,.1); color: #176bc0; font-weight: 620; }
+.sidebar-nav a[aria-current="page"]::before { position: absolute; top: 7px; bottom: 7px; left: -12px; width: 2px; background: var(--primary-color); content: ""; }
+.sidebar-nav a:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 1px; }
+.sidebar-bottom-note { margin-top: auto; padding: 10px; border-top: 1px solid var(--border-color); color: var(--muted-color); font-size: 11px; }
+.sidebar-backdrop { display: none; }
+body.dark-mode .sidebar { border-right-color: #244f87; background: var(--chrome-dark); }
+body.dark-mode .sidebar-section-label, body.dark-mode .sidebar-bottom-note { color: #c5d5ed; }
+body.dark-mode .sidebar-bottom-note { border-top-color: rgba(255,255,255,.2); }
+body.dark-mode .sidebar-nav a { color: #dce8f8; }
+body.dark-mode .sidebar-nav a:hover { background: rgba(255,255,255,.09); color: #fff; }
+body.dark-mode .sidebar-nav a[aria-current="page"] { background: rgba(255,255,255,.15); color: #fff; }
+@media (min-width: 900px) { .sidebar.open ~ .app-main.nav-is-open { width: calc(100% - 240px); margin-left: 240px; } }
+@media (max-width: 899px) { .sidebar-backdrop { display: block; position: fixed; inset: 58px 0 0; z-index: 1150; border: 0; background: rgba(26,26,26,.42); cursor: default; } }
+@media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }

@@ -1,35 +1,28 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import "./BackToTopBtn.css";
-import {useState } from 'react';
+import Icon from "../../Icon";
 
-function BackToTopBtn (){
-    const [visible, setVisible] = useState<boolean>(false);
-    let onScroll = ()=>{
-            if(window.scrollY>300)
-                setVisible(true);
-            else
-                setVisible(false);
+const BackToTopBtn: React.FC = () => {
+    const [visible, setVisible] = useState(false);
 
-        }
-    useEffect(() =>{
-        window.addEventListener('scroll',onScroll)
-        return window.removeEventListener('scroll',onScroll)
-    },[])
+    useEffect(() => {
+        const onScroll = (): void => setVisible(window.scrollY > 300);
+        window.addEventListener("scroll", onScroll);
+        onScroll();
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
 
-    if(!visible)
-        return null;
-    else{
-        const scrollToTop = () =>{
-            window.scrollTo({ top: 0, behavior: "smooth" })
-        };
-        return (
-            
-            <button className="back-to-top" aria-label="Revenir en haut" onClick={scrollToTop}>
-                ↑ 
-            </button>
-            
-    
-        )
-    }
+    if (!visible) return null;
+
+    return (
+        <button
+            type="button"
+            className="back-to-top"
+            aria-label="Revenir en haut"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
+            <Icon name="arrow-up" />
+        </button>
+    );
 }
 export default BackToTopBtn;
