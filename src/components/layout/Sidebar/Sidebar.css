@@ -1,0 +1,43 @@
+/* ===== Bouton d'ouverture (placé dans le Header) ===== */
+.sidebar-toggle {
+position: absolute; top: 1rem; left: 1rem;
+width: auto; margin-top: 0; padding: 0.25rem 0.6rem;
+background-color: transparent; color: #fff; border: none;
+font-size: 1.5rem; cursor: pointer;
+}
+.sidebar-toggle:hover { background-color: rgba(255, 255, 255, 0.2); }
+.sidebar-toggle:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+/* ===== Menu latéral ===== */
+.sidebar {
+position: fixed; top: 0; left: -250px; /* cachée par défaut */
+width: 250px; height: 100vh;
+background-color: var(--primary-color, #2b8aed); color: #fff;
+display: flex; flex-direction: column; padding: 2rem 1rem;
+box-shadow: 2px 0 6px rgba(0, 0, 0, 0.15);
+visibility: hidden; /* inaccessible au clavier quand fermée */
+transition: left 0.3s ease, visibility 0s linear 0.3s;
+z-index: 1000;
+}
+.sidebar.open { left: 0; visibility: visible; transition: left 0.3s ease; }
+.sidebar h2 { font-size: 1.5rem; margin-bottom: 2rem; text-align: center;
+font-weight: bold; color: #fff; }
+.sidebar ul { list-style: none; padding: 0; margin: 0; }
+.sidebar li { margin-bottom: 1rem; }
+.sidebar a {
+display: block; padding: 0.75rem 1rem; border-radius: 8px;
+text-decoration: none; color: #fff; font-weight: 500;
+transition: background-color 0.2s;
+}
+.sidebar a:hover,
+.sidebar a[aria-current="page"] { background-color: rgba(255, 255, 255, 0.2); }
+.sidebar a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* La sidebar est un <aside> : on annule l'habillage hérité de aside/section */
+aside.sidebar { border: none; border-radius: 0; gap: 0; }
+body.dark-mode aside.sidebar { background-color: #0d47a1; color: #fff; border: none; }
+/* ===== Contenu principal décalé ===== */
+.main-content { transition: margin-left 0.3s ease; }
+.sidebar.open + .main-content { margin-left: 250px; }
+/* Sur mobile, le menu recouvre le contenu */
+@media (max-width: 768px) {
+.sidebar.open + .main-content { margin-left: 0; }
+}
